@@ -928,4 +928,18 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* vector diagram */
 .pg-item.pg-svg .media { aspect-ratio: auto; background: #fff; }
 .diagram-svg { display: block; width: 100%; height: auto; }
-@media (max-width: 760px) { .pg-item.pg-svg .media { overflow-x: auto; } .pg-item.pg-svg .diagram-svg { width: 200%; max-width: none; } }
+
+/* diagram: phone version stacked vertically */
+.dg-m { display: none; }
+@media (max-width: 760px) {
+  .dg-d { display: none; }
+  .dg-m { display: grid; gap: 18px; padding: 18px 16px 24px; color: #2b2420; }
+  .dg-m svg { display: block; width: 100%; height: auto; }
+  .dg-note { margin: 0; font-family: var(--display); font-size: 19px; line-height: 1.35; }
+  .dg-note b { font-weight: 600; }
+  .dg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .dg-list li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: center; font-family: var(--display); font-size: 19px; line-height: 1.2; }
+  .dg-list b { font-weight: 600; }
+  .dg-bottle { width: 40px; }
+  .dg-n { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 10px; border-radius: 50%; background: #2b2420; color: #fff; font-family: Arial, sans-serif; font-size: 12px; vertical-align: 2px; }
+}

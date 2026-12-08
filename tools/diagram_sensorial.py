@@ -140,6 +140,7 @@ def textblock(x, y, parts, size=15.5, lh=21, width=300, fam="'Cormorant Garamond
 
 
 N = False; B = True
+add('<!--NOTE-->')
 add(textblock(676, 768, [
     [("3.", B), (" The idea is to bring a potential", N)],
     [("client to our world of Gucci, to ", N), ("create", B)],
@@ -179,12 +180,14 @@ rows = [(118, "a", [("Gucci Bloom", N)], [("Nettare di", B)], [("Fiori", B)]),
         (254, "b", [("Gucci Bloom", N)], [("Acqua di Fiori", B)], None),
         (372, "plain", [("Gucci Bloom", B)], None, None)]
 plinths = [(1490, 138), (1490, 256), (1555, 372)]
+add('<!--BOTTLES-->')
 for (ty, kind, l1, l2, l3), (lx, ly) in zip(rows, plinths):
     add(bottle(992, ty - 56, kind))
     lines = [l for l in (l1, l2, l3) if l]
     add(textblock(1075, ty - (10 if len(lines) == 3 else 2 if len(lines) == 2 else -6), lines, size=17, lh=19))
     add(line((1205, ly), (lx - 30, ly), sw=1.6))
 
+add('<!--PLAN-->')
 # plan
 add(f'<rect x="{PX}" y="{PY}" width="{PW}" height="{PH}" fill="#ffffff" stroke="#6d6763" stroke-width="2"/>')
 add(f'<rect x="{PX+12}" y="{PY+12}" width="{PW-24}" height="{PH-60}" fill="url(#sdFloor)" stroke="#8a8480" stroke-width="1.2"/>')
@@ -224,6 +227,7 @@ add(f'<rect x="{PX+340}" y="{PY+PH-44}" width="189" height="32" fill="#c9c9cb" s
 add(f'<path d="M{PX+204},{PY+PH-12} v-46 M{PX+340},{PY+PH-12} v-46" stroke="#6d6763" stroke-width="2"/>')
 add(f'<text x="{PX+272}" y="{PY+PH-20}" font-size="11" text-anchor="middle" font-family="Times New Roman, serif" fill="#6d6763">Entrance</text>')
 
+add('<!--CAPTION-->')
 # caption
 add(textblock(1335, 562, [
     [("Gucci Bloom is a great perfume, it has a flower-like smell. Gucci Bloom is a floral perfume", N)],
@@ -231,8 +235,49 @@ add(textblock(1335, 562, [
     [("you use it, it opens up to you like a treasure when you open up yourself to it.", N)],
 ], size=17, lh=21.5))
 
+add('<!--END-->')
 add('</svg>')
 os.makedirs(os.path.join(ROOT, "assets/img/sensorial"), exist_ok=True)
 with open(os.path.join(ROOT, "assets/img/sensorial/diagram.svg"), "w", encoding="utf-8") as fh:
     fh.write("\n".join(out))
 print("ok")
+
+
+# ---------------------------------------------------------------- phone version (vertical)
+full = "\n".join(out)
+head_end = full.index("<!--NOTE-->")
+pre, rest = full[:head_end], full[head_end:]
+defs = pre[pre.index("<defs>"):pre.index("</defs>") + 7]
+ax = pre[pre.index("</defs>") + 7:]
+plan = rest[rest.index("<!--PLAN-->"):rest.index("<!--CAPTION-->")]
+
+
+def uniq(svg, k):
+    return svg.replace('id="sd', f'id="{k}sd').replace('url(#sd', f'url(#{k}sd')
+
+
+nums = "".join(
+    f'<g><circle cx="{lx + 40}" cy="{ly - 30}" r="15" fill="#2b2420"/><text x="{lx + 40}" y="{ly - 24.5}" font-size="16" text-anchor="middle" font-family="Arial, sans-serif" fill="#fff">{i + 1}</text></g>'
+    for i, (lx, ly) in enumerate(plinths))
+svg_ax = uniq(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 395 640 660" class="dg-ax" aria-hidden="true">{defs}<rect x="0" y="0" width="{W}" height="{H}" fill="#fff"/>{ax}</svg>', "mA")
+svg_plan = uniq(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{PX - 8} {PY - 8} {PW + 16} {PH + 16}" class="dg-plan" aria-hidden="true">{defs}{plan}{nums}</svg>', "mB")
+
+
+def mb(kind, k):
+    return uniq(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 116" class="dg-bottle" aria-hidden="true">{defs}{bottle(0, 0, kind)}</svg>', k)
+
+
+note_html = ('<p class="dg-note"><b>3.</b> The idea is to bring a potential client to our world of Gucci, to <b>create interest inside the store</b> '
+             'so that he would like <b>to dive in and explore</b>. Water theme will be used since <b>perfume is essentially water.</b></p>'
+             '<p class="dg-note">When you enter the corridor <b>calm blue light</b> can be seen at the end of it to <b>create interest for clients</b>. '
+             'They would want to see what’s behind it, so they dive in.</p>')
+bottles_html = ('<ol class="dg-list">'
+                f'<li>{mb("a", "mC")}<span><span class="dg-n">1</span>Gucci Bloom <b>Nettare di Fiori</b></span></li>'
+                f'<li>{mb("b", "mD")}<span><span class="dg-n">2</span>Gucci Bloom <b>Acqua di Fiori</b></span></li>'
+                f'<li>{mb("plain", "mE")}<span><span class="dg-n">3</span><b>Gucci Bloom</b></span></li></ol>')
+cap_html = ('<p class="dg-note">Gucci Bloom is a great perfume, it has a flower-like smell. Gucci Bloom is a floral perfume dedicated to open up '
+            'just as its name “Bloom”. It combines great with my idea that when you use it, it opens up to you like a treasure when you open up yourself to it.</p>')
+mobile = (f'<div class="dg-m" role="img" aria-label="Sensorial Dive: spatial concept">{svg_ax}{note_html}{svg_plan}{bottles_html}{cap_html}</div>')
+with open(os.path.join(ROOT, "assets/img/sensorial/diagram-m.html"), "w", encoding="utf-8") as fh:
+    fh.write(mobile)
+print("mobile ok")

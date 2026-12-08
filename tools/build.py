@@ -408,8 +408,10 @@ def project(i):
     gal = []
     for name, alt, cls in p["gallery"]:
         if name.startswith("@svg:"):
-            svg = open(os.path.join(ROOT, "assets/img", name.split(":", 1)[1] + ".svg"), encoding="utf-8").read()
-            gal.append(f'        <figure class="pg-item {cls} pg-svg" data-r><div class="media">{svg}</div></figure>')
+            base = os.path.join(ROOT, "assets/img", name.split(":", 1)[1])
+            svg = open(base + ".svg", encoding="utf-8").read()
+            mob = open(base + "-m.html", encoding="utf-8").read() if os.path.exists(base + "-m.html") else ""
+            gal.append(f'        <figure class="pg-item {cls} pg-svg" data-r><div class="media"><div class="dg-d">{svg}</div>{mob}</div></figure>')
             continue
         if name.startswith("@video:"):
             v = name.split(":", 1)[1]

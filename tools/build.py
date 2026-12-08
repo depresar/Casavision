@@ -10,11 +10,18 @@ Outputs (repo root):
 
 Run:  python3 tools/build.py
 """
+import hashlib
 import html
 import os
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def ver(rel):
+    """short content hash, so browsers fetch the new file after every update"""
+    with open(os.path.join(ROOT, rel), "rb") as fh:
+        return hashlib.md5(fh.read()).hexdigest()[:8]
 E = html.escape
 SITE = "https://www.casavisiondesign.com/"
 
@@ -137,7 +144,7 @@ def head(title, desc, page, og_img, artifact=False, extra=""):
             f'<meta property="og:title" content="{E(title)}">\n<meta property="og:description" content="{E(desc)}">\n'
             f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}{og_img}">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n'
-            f'{FONTS}\n<link rel="stylesheet" href="assets/css/site.css">\n'
+            f'{FONTS}\n<link rel="stylesheet" href="assets/css/site.css?v={ver('assets/css/site.css')}">\n'
             f'<link rel="icon" href="assets/brand/monogram.png">\n{extra}')
     if artifact:
         return meta + "\n"
@@ -225,7 +232,7 @@ def footer(home):
 </footer>
 <a class="wa-float" href="{WA_TEXT}" target="_blank" rel="noopener" aria-label="Write on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c2 1.1 4.2 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.8-1.6l-.4-.3-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.5-11 10.5zm6-7.8c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1.1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg></a>
 <script>window.CV_FORM_KEY = "{FORM_KEY}";</script>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/site.js?v={ver('assets/js/site.js')}"></script>
 '''
 
 

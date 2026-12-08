@@ -55,17 +55,21 @@ P = [
                   ("kitchen-sketch", "Kitchen, watercolour sketch", "w-half-l"),
                   ("kitchen", "Kitchen with a marble island and walnut stools", "w-half-r"),
                   ("bathroom", "Marble bathroom with a view of Paris", "w-full"),
-                  ("living-detail", "Living room, detail by the window", "w-mid")]),
+                  ("shower", "Shower room in travertine and dark wood", "w-half-l"),
+                  ("bath2", "Second bathroom with a freestanding bath", "w-half-r")]),
     dict(slug="the-hold", key="hold", name="The Hold",
          line="Concept · Specialty coffee shop · Dubai",
          brief="A specialty café for Dubai, developed as an independent design study.",
          idea="The Arabian desert as a design language. In a fast city, stillness is the luxury.",
          result="Blue sky panels, walnut and mirrored steel around a slow cup of coffee.",
-         card="island", hero="island",
+         card="island", hero="bar",
          card_alt="Steel coffee island under a blue stone canopy",
-         gallery=[("bar", "Coffee island and bar", "w-full"),
-                  ("seating", "Seating area with walnut shelving", "w-half-l"),
-                  ("bar-detail", "Brew bar, detail", "w-half-r")]),
+         gallery=[("cover", "Concept image: a coffee bar in the desert", "w-half-l"),
+                  ("@video:hold", "The concept in motion: sand, steel and sky", "w-half-r"),
+                  ("island", "Steel coffee island under a blue stone canopy", "w-half-l"),
+                  ("seating", "Seating area with walnut shelving", "w-half-r"),
+                  ("bar-detail", "Brew bar, detail", "w-half-l"),
+                  ("object", "Material study: stone, walnut, steel and coffee", "w-half-r")]),
     dict(slug="confesso-milano", key="confesso", name="Confesso Milano",
          line="Concept · Hair salon · Milan",
          brief="Naming and interior for a salon rooted in Milanese beauty culture.",
@@ -75,8 +79,8 @@ P = [
          card_alt="Salon entrance with a curved reception desk and lit arch shelving",
          gallery=[("washing", "Washing area under a marble arch", "w-full"),
                   ("station", "Hair styling station", "w-half-l"),
-                  ("materials", "Material palette: terrazzo, leather, marble, metal", "w-half-r"),
-                  ("cover", "Two guests talking in the salon", "w-mid")]),
+                  ("cover", "Two guests talking in the salon", "w-half-r"),
+                  ("materials", "Material palette: terrazzo, leather, marble, metal", "w-full")]),
     dict(slug="velvet-meadow", key="velvet", name="Velvet Meadow",
          line="Concept · Spring/Summer brunch for Flabelus · Castello di Reschio, Umbria",
          brief="A countryside brunch for a spring/summer launch.",
@@ -86,15 +90,18 @@ P = [
          card_alt="Long striped table with wildflowers in a meadow",
          gallery=[("long-table", "Long striped table set in the meadow", "w-half-l"),
                   ("photomoment", "Mirrored photomoment area", "w-half-r"),
-                  ("workshop", "Guests painting their own glassware", "w-full")]),
+                  ("workshop", "Guests painting their own glassware", "w-half-l"),
+                  ("table-black", "Round table with wildflowers and lamps", "w-half-r")]),
     dict(slug="sliceit", key="slice", name="SLICEit",
          line="Concept · Pizza pop-up · Dubai",
          brief="Naming, identity and pop-up for a slice-only pizza window.",
          idea="The best pizza in Dubai, one slice, from a window, in under a minute.",
          result="Bold red on white, built to stop people mid-street and mid-scroll.",
-         card="front", hero="front",
+         card="front", hero="pavilion",
          card_alt="Front view of the SLICEit pizza window",
-         gallery=[("side", "Side view with the wood-fired oven", "w-half-l"),
+         gallery=[("front", "Front view of the SLICEit pizza window", "w-half-l"),
+                  ("side", "Side view with the wood-fired oven", "w-half-r"),
+                  ("cover", "A slice with burrata and the SLICEit card", "w-half-l"),
                   ("box", "SLICEit boxes on a steel chair", "w-half-r"),
                   ("d2", "Slices in branded wrappers", "w-half-l"),
                   ("d1", "A slice on branded paper", "w-half-r")]),
@@ -353,7 +360,7 @@ def about():
 <main id="top">
   <section class="page-top tone-light" data-tone="light">
     <div class="wrap">
-      <div class="grid intro-head">
+      <div class="grid intro-head about-head">
         <span class="label" data-r>About</span>
         <h1 class="intro-statement" data-r>CASAVISION is a creative atelier in Dubai with Italian design roots. Every project starts with one idea, and that idea runs through the space, the brand and the launch.</h1>
       </div>
@@ -361,6 +368,10 @@ def about():
         <div class="fact" data-r><b>One team</b><p>Brand, space and activation, led by the same people.</p></div>
         <div class="fact" data-r style="--d:.06s"><b>From name to first store</b><p>Naming, identity, interior, opening.</p></div>
         <div class="fact" data-r style="--d:.12s"><b>Made from scratch</b><p>No templates. Every concept starts with research.</p></div>
+      </div>
+      <div class="grid about-media">
+        <figure class="am-img" data-r><img src="assets/img/home/brand.webp" alt="CASAVISION brand image: a silhouette with blue flowers and the monogram" loading="lazy"></figure>
+        <figure class="am-vid" data-r><video autoplay muted loop playsinline preload="none" poster="assets/video/about-poster.jpg" aria-label="A figure walking through a field of flowers at sunset"><source src="assets/video/about.mp4" type="video/mp4"></video></figure>
       </div>
     </div>
   </section>
@@ -396,6 +407,10 @@ def project(i):
     nxt = P[(i + 1) % len(P)]
     gal = []
     for name, alt, cls in p["gallery"]:
+        if name.startswith("@video:"):
+            v = name.split(":", 1)[1]
+            gal.append(f'        <figure class="pg-item {cls}" data-r><div class="media"><video autoplay muted loop playsinline preload="none" poster="assets/video/{v}-poster.jpg" aria-label="{E(p["name"])}: {E(alt)}"><source src="assets/video/{v}.mp4" type="video/mp4"></video></div></figure>')
+            continue
         gal.append(f'        <figure class="pg-item {cls}" data-r><div class="media"><img src="{img(p, name)}" alt="{E(p["name"])}: {E(alt)}" loading="lazy"></div></figure>')
     body = f'''{header(False)}{menu(False)}
 <main id="top">

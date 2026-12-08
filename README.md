@@ -1,17 +1,18 @@
-# CASAVISION — сайт (макет v1)
+# CASAVISION — сайт
 
-Статичный HTML-макет сайта креативного ателье CASAVISION (Дубай). Главный референс — abvstk.com (сетка, иерархия, подача кейсов), заблюренный логотип — accentjwlry.ru.
+Статичный сайт креативного ателье CASAVISION (Дубай), только на английском. Публикуется через GitHub Pages: https://depresar.github.io/Casavision/
 
-## Структура
-- `index.html` — главная (EN), `ru/` — русская версия всех страниц. Переключатель EN / RU в шапке и меню.
-- `fragments-de-paris.html`, `the-hold.html`, `confesso-milano.html`, `velvet-meadow.html`, `sliceit.html`, `sensorial-dive.html` — страницы проектов: бриф → идея → слова концепции → мудборд (собирается при скролле) → визуализации → результат → CTA → следующий проект.
-- `assets/css/site.css`, `assets/js/site.js` — общие стили и поведение (без библиотек).
-- `assets/img/<проект>/` — картинки из портфолио (очищены от артефактов и увеличены; для финала нужны оригиналы).
-- `assets/video/hero.mp4` (1080p) и `hero-720.mp4` (телефоны) — фоновое видео, очищено от шума и увеличено.
-- `assets/brand/logo-*.svg` — логотип в векторе (встроен в CSS).
-- `tools/build.py` — генератор всех страниц: тексты и данные проектов лежат там.
+## Страницы
+- `index.html` — главная: обложка с видео → проекты (сетка 2×3) → услуги → как мы работаем → контакт с формой → подвал.
+- `about.html` — об ателье и «What we believe in».
+- `fragments-de-paris.html`, `the-hold.html`, `confesso-milano.html`, `velvet-meadow.html`, `sliceit.html`, `sensorial-dive.html` — кейсы: фото → бриф / идея / результат → галерея → «Start a similar project» → следующий проект.
+- `ru/*.html` — переадресация со старых русских страниц на английские.
 
-## Сборка
+## Как править
+Все тексты, ссылки и данные проектов лежат в `tools/build.py`. После правки:
 ```
 python3 tools/build.py
 ```
+- Форма заявки: впишите ключ Web3Forms в `FORM_KEY` в `tools/build.py`. Пока ключа нет, форма открывает готовое письмо на почту.
+- Стили: `assets/css/site.css`, скрипты: `assets/js/site.js`.
+- Картинки: `assets/img/<проект>/*.webp`, превью для соцсетей: `assets/og/`.

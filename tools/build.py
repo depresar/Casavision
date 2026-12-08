@@ -264,7 +264,7 @@ def home(artifact=False):
 <main id="top">
 
   <section class="hero" data-tone="dark">
-    <div class="hero-media"><video autoplay muted loop playsinline preload="auto" poster="assets/video/hero-poster.jpg"><source src="assets/video/hero.mp4" type="video/mp4" media="(min-width: 761px)"><source src="assets/video/hero-720.mp4" type="video/mp4"></video></div>
+    <div class="hero-media"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" tabindex="-1" preload="auto" poster="assets/video/hero-poster.jpg"><source src="assets/video/hero.mp4" type="video/mp4" media="(min-width: 761px)"><source src="assets/video/hero-720.mp4" type="video/mp4"></video></div>
     <div class="hero-in wrap">
       <div class="hero-copy">
         <h1 class="hero-title" data-r>Spaces, brands and moments built on one idea.</h1>
@@ -340,7 +340,7 @@ def home(artifact=False):
           <div class="ct-line"><span class="label">Socials</span><span><a href="{IG}" target="_blank" rel="noopener">Instagram</a>, <a href="{LI}" target="_blank" rel="noopener">LinkedIn</a></span></div>
         </div>
       </div>
-      <div class="ct-media"><video autoplay muted loop playsinline preload="none" poster="assets/video/contact-poster.jpg"><source src="assets/video/contact.mp4" type="video/mp4"></video></div>
+      <div class="ct-media"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" tabindex="-1" preload="none" poster="assets/video/contact-poster.jpg"><source src="assets/video/contact.mp4" type="video/mp4"></video></div>
     </div></div>
   </section>
 </main>
@@ -380,7 +380,7 @@ def about():
       </div>
       <div class="grid about-media">
         <figure class="am-img" data-r><img src="assets/img/home/brand.webp" alt="CASAVISION brand image: a silhouette with blue flowers and the monogram" loading="lazy"></figure>
-        <figure class="am-vid" data-r><video autoplay muted loop playsinline preload="none" poster="assets/video/about-poster.jpg" aria-label="A figure walking through a field of flowers at sunset"><source src="assets/video/about.mp4" type="video/mp4"></video></figure>
+        <figure class="am-vid" data-r><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" tabindex="-1" preload="none" poster="assets/video/about-poster.jpg" aria-label="A figure walking through a field of flowers at sunset"><source src="assets/video/about.mp4" type="video/mp4"></video></figure>
       </div>
     </div>
   </section>
@@ -424,7 +424,7 @@ def project(i):
             continue
         if name.startswith("@video:"):
             v = name.split(":", 1)[1]
-            gal.append(f'        <figure class="pg-item {cls}" data-r><div class="media"><video autoplay muted loop playsinline preload="none" poster="assets/video/{v}-poster.jpg" aria-label="{E(p["name"])}: {E(alt)}"><source src="assets/video/{v}.mp4" type="video/mp4"></video></div></figure>')
+            gal.append(f'        <figure class="pg-item {cls}" data-r><div class="media"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" tabindex="-1" preload="none" poster="assets/video/{v}-poster.jpg" aria-label="{E(p["name"])}: {E(alt)}"><source src="assets/video/{v}.mp4" type="video/mp4"></video></div></figure>')
             continue
         gal.append(f'        <figure class="pg-item {cls}" data-r><div class="media"><img src="{img(p, name)}" alt="{E(p["name"])}: {E(alt)}" loading="lazy"></div></figure>')
     body = f'''{header(False)}{menu(False)}

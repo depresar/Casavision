@@ -151,6 +151,9 @@
   vids.forEach(function (v) {
     v.muted = true; v.defaultMuted = true; v.playsInline = true;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    v.controls = false; v.removeAttribute('controls');
+    // the poster also sits behind the video, so a blocked autoplay still shows a still frame, never a play button
+    if (v.poster && v.parentElement) v.parentElement.style.backgroundImage = 'url("' + v.getAttribute('poster') + '")';
     v._vis = !!v.closest('.hero');
     v._try = function () {
       if (!v._vis || document.hidden || !v.paused) return;

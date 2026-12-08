@@ -949,3 +949,13 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .f-done { display: grid; gap: 10px; }
 
 .f-done { border-bottom: 0; }
+
+/* background videos: never show the browser's play button or controls (iOS Low Power Mode, in-app browsers) */
+video { pointer-events: none; }
+video::-webkit-media-controls,
+video::-webkit-media-controls-panel,
+video::-webkit-media-controls-overlay-play-button,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-play-button,
+video::-webkit-media-controls-enclosure { display: none !important; -webkit-appearance: none; opacity: 0 !important; }
+.hero-media, .ct-media, .pg-item .media, .am-vid { background-color: var(--espresso); background-size: cover; background-position: center; }

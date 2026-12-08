@@ -6,6 +6,7 @@ Outputs (repo root):
   about.html                 about the atelier + what we believe in
   <slug>.html                one page per project
   ru/*.html                  redirects from the old Russian pages to the English ones
+  404.html                   not-found page, redirects old Wix addresses
   .artifact/index.html       home page without the document wrapper (claude.ai Artifact)
 
 Run:  python3 tools/build.py
@@ -33,7 +34,7 @@ EMAIL = "casavisiondxb@gmail.com"
 IG = "https://www.instagram.com/casavision.design/"
 LI = "https://www.linkedin.com/company/casavision"
 
-# Web3Forms access key (free, https://web3forms.com). Empty = the form opens a pre-filled email instead.
+# not used: the contact form sends the request to WhatsApp (see WA_NUMBER)
 FORM_KEY = ""
 
 SERVICES = [

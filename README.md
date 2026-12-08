@@ -1,6 +1,8 @@
 # CASAVISION — сайт
 
-Статичный сайт креативного ателье CASAVISION (Дубай), только на английском. Публикуется через GitHub Pages: https://depresar.github.io/Casavision/
+> Как вносить правки самостоятельно: **[ИНСТРУКЦИЯ.md](ИНСТРУКЦИЯ.md)**. Инструкция для Claude Code: [CLAUDE.md](CLAUDE.md).
+
+Статичный сайт креативного ателье CASAVISION (Дубай), только на английском. Публикуется через GitHub Pages на домене https://www.casavisiondesign.com
 
 ## Страницы
 - `index.html` — главная: обложка с видео → проекты (сетка 2×3) → услуги → как мы работаем → контакт с формой → подвал.
@@ -13,6 +15,6 @@
 ```
 python3 tools/build.py
 ```
-- Форма заявки: впишите ключ Web3Forms в `FORM_KEY` в `tools/build.py`. Пока ключа нет, форма открывает готовое письмо на почту.
+- Форма заявки открывает WhatsApp на номере `WA_NUMBER` (в `tools/build.py`) с заполненным сообщением.
 - Стили: `assets/css/site.css`, скрипты: `assets/js/site.js`.
 - Картинки: `assets/img/<проект>/*.webp`, превью для соцсетей: `assets/og/`.

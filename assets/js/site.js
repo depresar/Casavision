@@ -125,33 +125,24 @@
       a.addEventListener('click', function () { if (typeSel) typeSel.value = a.getAttribute('data-type'); });
     });
     var doneBox = $('.f-done');
-    var err = $('.f-err', form);
+    var again = $('.f-wa-again');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (form.reportValidity && !form.reportValidity()) return;
       var data = new FormData(form);
       if (data.get('botcheck')) return;
-      var lines = ['Name: ' + data.get('name'), 'Project type: ' + data.get('project_type'), 'City: ' + (data.get('city') || ''),
-        'Budget: ' + (data.get('budget') || ''), 'Email or WhatsApp: ' + data.get('contact'), '', data.get('message') || ''];
-      var thanks = function () { form.hidden = true; if (doneBox) { doneBox.hidden = false; doneBox.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); } };
-      var key = window.CV_FORM_KEY;
-      if (!key) {
-        // no form service connected yet: open a ready email instead
-        window.location.href = 'mailto:' + form.getAttribute('data-email') + '?subject=' + encodeURIComponent('New project — ' + data.get('name')) + '&body=' + encodeURIComponent(lines.join('\n'));
-        thanks();
-        return;
-      }
-      var btn = $('button[type="submit"]', form);
-      if (btn) btn.disabled = true;
-      if (err) err.hidden = true;
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: key, subject: 'New project — ' + data.get('name'), from_name: 'CASAVISION website',
-          name: data.get('name'), project_type: data.get('project_type'), city: data.get('city'), budget: data.get('budget'),
-          contact: data.get('contact'), message: data.get('message') })
-      }).then(function (r) { return r.json(); }).then(function (j) {
-        if (j && j.success) thanks(); else throw new Error('send');
-      }).catch(function () { if (err) err.hidden = false; if (btn) btn.disabled = false; });
+      var row = function (label, key) { var v = (data.get(key) || '').toString().trim(); return v ? label + ': ' + v : null; };
+      var msg = ['Hello CASAVISION! I would like to discuss a project.', '',
+        row('Name', 'name'), row('Project type', 'project_type'), row('City', 'city'),
+        row('Budget', 'budget'), row('Contact', 'contact'),
+        (data.get('message') || '').toString().trim() ? '\n' + data.get('message').toString().trim() : null
+      ].filter(function (x) { return x !== null; }).join('\n');
+      var url = 'https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(msg);
+      if (again) again.href = url;
+      var w = window.open(url, '_blank');
+      if (w) { try { w.opener = null; } catch (er) {} } else window.location.href = url;
+      form.hidden = true;
+      if (doneBox) doneBox.hidden = false;
     });
   }
 

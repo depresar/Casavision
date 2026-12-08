@@ -943,3 +943,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .dg-bottle { width: 40px; }
   .dg-n { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 10px; border-radius: 50%; background: #2b2420; color: #fff; font-family: Arial, sans-serif; font-size: 12px; vertical-align: 2px; }
 }
+
+.f-hint { margin: 0; font-size: 14px; color: var(--on-light-mute); }
+.f-hint a { text-decoration: underline; text-underline-offset: 4px; }
+.f-done { display: grid; gap: 10px; }
+
+.f-done { border-bottom: 0; }

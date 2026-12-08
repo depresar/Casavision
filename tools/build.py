@@ -21,6 +21,7 @@ SITE = "https://www.casavisiondesign.com/"
 PHONE = "+971 50 306 5789"
 WA = "https://wa.me/message/FJRZ6GT2EBZMH1"
 WA_TEXT = WA  # WhatsApp Business short link (it carries its own greeting text)
+WA_NUMBER = "971503065789"  # the contact form opens a chat with this number, message pre-filled
 EMAIL = "casavisiondxb@gmail.com"
 IG = "https://www.instagram.com/casavision.design/"
 LI = "https://www.linkedin.com/company/casavision"
@@ -310,7 +311,7 @@ def home(artifact=False):
         <span class="label" data-r>Contact</span>
         <h2 data-r>Tell us about <em>your project</em></h2>
         <p data-r>What you're launching, where and when. We reply within 24 hours.</p>
-        <form class="form" id="brief" novalidate data-r data-email="{EMAIL}">
+        <form class="form" id="brief" novalidate data-r data-email="{EMAIL}" data-wa="{WA_NUMBER}">
           <div class="f-row">
             <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
             <div class="field"><label for="f-city">City</label><input id="f-city" name="city" autocomplete="address-level2"></div>
@@ -322,9 +323,9 @@ def home(artifact=False):
           <div class="field"><label for="f-contact">Email or WhatsApp</label><input id="f-contact" name="contact" autocomplete="email" required></div>
           <div class="field"><label for="f-msg">Message <span class="opt">(optional)</span></label><textarea id="f-msg" name="message" rows="3"></textarea></div>
           <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off">
-          <div class="f-foot"><button class="btn solid" type="submit">Send <i></i></button><p class="f-err" role="alert" hidden>Something went wrong. Please write to us on WhatsApp or by email.</p></div>
+          <div class="f-foot"><button class="btn solid" type="submit">Send via WhatsApp <i></i></button><p class="f-hint">Your message opens in WhatsApp, ready to send.</p></div>
         </form>
-        <div class="f-done" role="status" hidden><p class="f-done-t">Thank you. We'll be in touch within 24 hours.</p></div>
+        <div class="f-done" role="status" hidden><p class="f-done-t">Thank you. Press “Send” in WhatsApp and we'll be in touch within 24 hours.</p><p class="f-hint">WhatsApp didn't open? <a class="f-wa-again" href="#" target="_blank" rel="noopener">Open the chat again</a></p></div>
         <div class="ct-lines" data-r>
           <div class="ct-line"><span class="label">Email</span><a href="mailto:{EMAIL}">{EMAIL}</a></div>
           <div class="ct-line"><span class="label">WhatsApp</span><a href="{WA_TEXT}" target="_blank" rel="noopener">{PHONE}</a></div>

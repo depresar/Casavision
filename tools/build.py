@@ -114,7 +114,7 @@ P = [
          card_alt="Pink fragrance room with a botanical plinth",
          gallery=[("corridor", "Purple corridor with a reflecting floor", "w-half-l"),
                   ("plan", "Pavilion in the city square", "w-half-r"),
-                  ("diagram", "Spatial concept of the pop-up", "w-full")]),
+                  ("@svg:sensorial/diagram", "Spatial concept of the pop-up", "w-full")]),
 ]
 
 
@@ -407,6 +407,10 @@ def project(i):
     nxt = P[(i + 1) % len(P)]
     gal = []
     for name, alt, cls in p["gallery"]:
+        if name.startswith("@svg:"):
+            svg = open(os.path.join(ROOT, "assets/img", name.split(":", 1)[1] + ".svg"), encoding="utf-8").read()
+            gal.append(f'        <figure class="pg-item {cls} pg-svg" data-r><div class="media">{svg}</div></figure>')
+            continue
         if name.startswith("@video:"):
             v = name.split(":", 1)[1]
             gal.append(f'        <figure class="pg-item {cls}" data-r><div class="media"><video autoplay muted loop playsinline preload="none" poster="assets/video/{v}-poster.jpg" aria-label="{E(p["name"])}: {E(alt)}"><source src="assets/video/{v}.mp4" type="video/mp4"></video></div></figure>')

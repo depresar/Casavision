@@ -19,8 +19,8 @@ E = html.escape
 SITE = "https://depresar.github.io/Casavision/"
 
 PHONE = "+971 50 306 5789"
-WA = "https://wa.me/971503065789"
-WA_TEXT = WA + "?text=" + quote("Hi CASAVISION, I'd like to discuss a project.")
+WA = "https://wa.me/message/FJRZ6GT2EBZMH1"
+WA_TEXT = WA  # WhatsApp Business short link (it carries its own greeting text)
 EMAIL = "casavisiondxb@gmail.com"
 IG = "https://www.instagram.com/casavision.design/"
 LI = "https://www.linkedin.com/company/casavision"

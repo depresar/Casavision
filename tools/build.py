@@ -16,7 +16,7 @@ from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
-SITE = "https://depresar.github.io/Casavision/"
+SITE = "https://www.casavisiondesign.com/"
 
 PHONE = "+971 50 306 5789"
 WA = "https://wa.me/message/FJRZ6GT2EBZMH1"
@@ -472,6 +472,33 @@ def redirect(target):
 '''
 
 
+def page404():
+    # old Wix addresses -> new pages; anything else shows a short not-found page
+    return """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | CASAVISION</title><meta name="robots" content="noindex">
+<script>
+(function () {
+  var map = {
+    "/about": "/about.html", "/portfolio": "/#projects", "/contact": "/#contact",
+    "/english-privacy-policy": "/",
+    "/portfolio-collections/my-portfolio/contemporary-homes": "/fragments-de-paris.html",
+    "/portfolio-collections/my-portfolio/editorial-portraits": "/confesso-milano.html",
+    "/portfolio-collections/my-portfolio/seasonal-lookbook": "/velvet-meadow.html",
+    "/portfolio-collections/my-portfolio/branding-campaign": "/sliceit.html",
+    "/portfolio-collections/my-portfolio/design-objects": "/sensorial-dive.html"
+  };
+  var path = location.pathname.replace(/\\/+$/, "").toLowerCase();
+  var to = map[path];
+  if (!to && path.indexOf("/portfolio") === 0) to = "/#projects";
+  if (to) location.replace(to);
+})();
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1c110c;color:#f1e9e0;font-family:Georgia,"Times New Roman",serif;text-align:center;padding:24px}a{color:#f1e9e0}p{font-family:Arial,sans-serif;font-size:15px;opacity:.8}</style>
+</head><body><div><h1 style="font-weight:400;font-size:42px;letter-spacing:.06em;margin:0 0 12px">CASAVISION</h1><p>This page has moved.</p><p><a href="/">Go to the home page</a></p></div></body></html>
+"""
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
@@ -486,6 +513,7 @@ def main():
     for page in ["index.html"] + [p["slug"] + ".html" for p in P]:
         write(os.path.join(ROOT, "ru", page), redirect(page))
     write(os.path.join(ROOT, ".artifact", "index.html"), home(artifact=True))
+    write(os.path.join(ROOT, "404.html"), page404())
     print("built")
 
 

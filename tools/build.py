@@ -53,7 +53,7 @@ BUDGETS = ["Under AED 50,000", "AED 50,000 – 150,000", "AED 150,000 – 500,00
 
 # ---------------------------------------------------------------- projects
 P = [
-    dict(slug="fragments-de-paris", key="fragments", name="Fragments de Paris",
+    dict(slug="fragments-de-paris", tag="Residential", key="fragments", name="Fragments de Paris",
          line="Concept · Residential interior · Paris",
          brief="A Paris apartment designed as a distillation of the city.",
          idea="Classical mouldings, quiet light, ivory and walnut. One gesture of opulence per room.",
@@ -66,7 +66,7 @@ P = [
                   ("bathroom", "Marble bathroom with a view of Paris", "w-full"),
                   ("shower", "Shower room in travertine and dark wood", "w-half-l"),
                   ("bath2", "Second bathroom with a freestanding bath", "w-half-r")]),
-    dict(slug="the-hold", key="hold", name="The Hold",
+    dict(slug="the-hold", tag="Interior", key="hold", name="The Hold",
          line="Concept · Specialty coffee shop · Dubai",
          brief="A specialty café for Dubai, developed as an independent design study.",
          idea="The Arabian desert as a design language. In a fast city, stillness is the luxury.",
@@ -79,7 +79,7 @@ P = [
                   ("seating", "Seating area with walnut shelving", "w-half-r"),
                   ("bar-detail", "Brew bar, detail", "w-half-l"),
                   ("object", "Material study: stone, walnut, steel and coffee", "w-half-r")]),
-    dict(slug="confesso-milano", key="confesso", name="Confesso Milano",
+    dict(slug="confesso-milano", tag="Interior", key="confesso", name="Confesso Milano",
          line="Concept · Hair salon · Milan",
          brief="Naming and interior for a salon rooted in Milanese beauty culture.",
          idea="Not just a salon. A place to talk, laugh and leave changed.",
@@ -90,7 +90,7 @@ P = [
                   ("station", "Hair styling station", "w-half-l"),
                   ("cover", "Two guests talking in the salon", "w-half-r"),
                   ("materials", "Material palette: terrazzo, leather, marble, metal", "w-full")]),
-    dict(slug="velvet-meadow", key="velvet", name="Velvet Meadow",
+    dict(slug="velvet-meadow", tag="Event", key="velvet", name="Velvet Meadow",
          line="Concept · Spring/Summer brunch for Flabelus · Castello di Reschio, Umbria",
          brief="A countryside brunch for a spring/summer launch.",
          idea="A woman walking barefoot through a field in full bloom.",
@@ -101,7 +101,7 @@ P = [
                   ("photomoment", "Mirrored photomoment area", "w-half-r"),
                   ("workshop", "Guests painting their own glassware", "w-half-l"),
                   ("table-black", "Round table with wildflowers and lamps", "w-half-r")]),
-    dict(slug="sliceit", key="slice", name="SLICEit",
+    dict(slug="sliceit", tag="Pop-up", key="slice", name="SLICEit",
          line="Concept · Pizza pop-up · Dubai",
          brief="Naming, identity and pop-up for a slice-only pizza window.",
          idea="The best pizza in Dubai, one slice, from a window, in under a minute.",
@@ -114,7 +114,7 @@ P = [
                   ("box", "SLICEit boxes on a steel chair", "w-half-r"),
                   ("d2", "Slices in branded wrappers", "w-half-l"),
                   ("d1", "A slice on branded paper", "w-half-r")]),
-    dict(slug="sensorial-dive", key="sensorial", name="Sensorial Dive",
+    dict(slug="sensorial-dive", tag="Pop-up", key="sensorial", name="Sensorial Dive",
          line="Concept · Fragrance pop-up for Gucci",
          brief="What if a fragrance were a place, not something you wear?",
          idea="A corridor pulling you toward a purple light, and a room that opens like a secret.",
@@ -432,7 +432,7 @@ def project(i):
   <section class="cs-hero" data-tone="dark">
     <img class="cs-hero-img" src="{img(p, p['hero'])}" alt="{E(p['name'])}: {E(p['card_alt'])}" fetchpriority="high">
     <div class="cs-hero-in wrap">
-      <span class="label cs-tag">Concept</span>
+      <span class="label cs-tag">{E(p['tag'])}</span>
       <h1 class="cs-title">{E(p['name'])}</h1>
       <p class="cs-line">{E(p['line'])}</p>
     </div>

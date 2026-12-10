@@ -23,7 +23,7 @@ explain changes in plain words, and show her the result.
 | Services block | `SERVICES` (name, one line, project slugs for "Seen in", form project type) |
 | "How we work" steps | `STEPS` |
 | Form choices | `PROJECT_TYPES`, `BUDGETS` |
-| Projects (cards + case pages) | list `P`: `slug`, `key` (image folder), `name`, `line`, `brief`, `idea`, `result`, `card`, `hero`, `card_alt`, `gallery` |
+| Projects (cards + case pages) | list `P`: `slug`, `tag` (word in the box on the case page: Residential / Interior / Event / Pop-up), `key` (image folder), `name`, `line`, `brief`, `idea`, `result`, `card`, `hero`, `card_alt`, `gallery` |
 | About page values | `BELIEFS` |
 | Hero, section titles, form labels | inside `home()`, `about()`, `project()` |
 
